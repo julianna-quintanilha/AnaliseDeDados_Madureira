@@ -41,3 +41,19 @@ df_ativo = pd.read_excel('base_invest.xlsx', sheet_name='Ativo')
 
 print(df_transacoes.head())
 print(df_ativo.head())
+
+#Perguntas de análise:
+# Quais são as máximas e mínimas de operação de compra e venda das transações?
+# Qual CNPJ tem o ativo de maior valor ?
+# Qual valor total em transações de cada participante?
+
+# Pergunta 1 (Máximo e Mínimo)
+# Filtrar o DataFrame pela coluna 'Operação'
+df_compra = df_transacoes[df_transacoes['operacao'] == 'compra']
+df_venda = df_transacoes[df_transacoes['operacao'] == 'venda']
+
+# 2. Encontrar o preço máximo e mínimo em cada 'operação'
+max_compra_preco = df_compra[preco].max()
+min_compra_preco = df_compra[preco].min()
+max_venda_preco = df_venda[preco].max()
+min_venda_preco = df_venda[preco].mix()
