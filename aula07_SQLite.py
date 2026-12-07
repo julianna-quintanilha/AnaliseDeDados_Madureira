@@ -20,3 +20,49 @@ query = '''
 df_resultado = pd.read_sql_query(query, conexao)
 print(df_resultado.head())
 # Saída esperada 0: Ana Silva | 2024-01-10 | 1250.00 
+
+
+# Clientes vem do Banco SQLite, pedidos vem do relatório CSV
+df_clientes = pd.read_sql_query('SELECT * FROM clientes', conexao)
+df_pedidos = pd.read_csv('vendas_pedidos.csv')
+
+# Unindo os dois em um DataFrame pela acoluna 'id_cliente'
+df_unido = pd.merge(df_clientes, df_pedidos, on='id_cliente', how='inner')
+print("\nRelatorio com merge:")
+print(df_unido[['nome', 'data_pedido', 'valor_total']].head())
+
+
+# Bônus: Juntando 3 tabelas com SQL
+import sqlite3
+import pandas as pd
+
+# Conctando a consulta SQL 
+conexao = sqlite3.connect('vendas_online.db')
+
+# Criando consulta SQL 
+consulta = '''
+SELECT
+c.nome AS cliente,
+pr.nome AS produto,
+p.valor_total
+
+FROM pedidos p
+
+JOIN clientes c 
+ON p.id_cliente = c.id_cliente
+
+JOIN produtos pr
+ON p.id_produto = pr.id_produto
+
+LIMIT 5;
+'''
+
+# Executando a consulta e armazenando o resultado 
+df_resultado = pd.read_sql_query(consulta, conexao)
+
+# Exibindo o resultado 
+print("\nResultado da consulta:")
+print(df_resultado)
+
+# Fechando a conexão
+conexao.close()
